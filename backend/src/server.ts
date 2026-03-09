@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import { prisma } from "./lib/prisma";
+dotenv.config();
 
 const app = express();
 
