@@ -8,22 +8,8 @@ dotenv.config({
   path: "./.env",
 });
 
-// app.post("/create", async (req, res) => {
-//     const {email , password } = req.body;
-//     const user = await prisma.user.create({
-//     data: {
-//       data: {
-//         email: email,
-//         password: password,
-
-//       },
-//   });
-// })
-
 app.get("/test-db", async (req, res) => {
   try {
-    await prisma.$connect();
-    console.log("CONNECTED");
     const userCount = await prisma.user.count();
     res.json({ message: "Connected!", totalUsers: userCount });
   } catch (err) {
