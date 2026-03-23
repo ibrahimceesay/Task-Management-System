@@ -27,6 +27,8 @@ enum Roles{
 
 model User {
   id        Int       @id @default(autoincrement())
+  firstName String 
+  lastName String
   email     String    @unique
   password  String
   tasks     Task[]    
@@ -47,8 +49,9 @@ model ProjectMember{
   userId Int 
   user User @relation(fields: [userId], references:[id])
   projectId Int 
-  project Project @relation(fields: [projectId], references: [id])
-  @@unique([userId],[projectId])
+  project Project @relation(fields: [projectId], references: [id]) 
+  
+  @@unique([userId, projectId])
 }
 
 model Task {
