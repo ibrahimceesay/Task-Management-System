@@ -9,11 +9,11 @@ const Create = async (req: Request, res: Response) => {
   try {
     const { firstName, lastName, email, password } = req.body;
 
-    if (!firstName || !lastName || !password) {
+    if (!firstName || !lastName || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
     }
 
-    const user = userService.create(firstName, lastName, email, password);
+    const user = await userService.create(firstName, lastName, email, password);
 
     res.status(201).json({ user: user });
   } catch (error) {
